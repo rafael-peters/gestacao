@@ -145,7 +145,139 @@ O **"primeiro módulo"** que a solicitação pede é, na prática, **Fase 1 + Fa
 
 1. **Escopo v1** ✅ decidido: **só IG + lock + timeline**. Peso/curvas/Doppler ficam para fases seguintes (já no placeholder da PrenatalPage).
 2. **Fonte da verdade das fórmulas** → recomendado: **JS (`assets/js/core`) canônico + Python como port validado por goldens**. Preserva o uso offline (PWA) da IG-avancada standalone; um único ponto de edição com rede de segurança automática.
-3. **Onde ancorar a gestação e o lock** ⚠️ decisão real (mais sutil do que "JSONB vs colunas"). Existem **duas representações paralelas** de gestação:
-   - **Caminho quente atual**: JSON de gestações via `/historia/{patient_id}/obstetric` com `patient_id` **inteiro** (identidade ViewPoint). É o que a `PrenatalPage.tsx` e o `obstetric.py` editam hoje. Travar o lock aqui = entrega imediata, mas amarra ao formato JSON legado.
-   - **Caminho Postgres (ARIA/MPI)**: tabela `gestacao` (**UUID**, `dados` JSONB) já existe, populada por ETL, mas a tela ainda não lê dela (migração Strangler Fig em curso). Travar aqui = alinhado ao futuro MPI, porém exige que a UI passe a consumir o Postgres.
-   - **Recomendação:** para a v1 de menor risco, ancorar no **caminho quente (JSON de história)** e projetar o objeto de lock de forma agnóstica (mesmo shape), de modo que a migração para `gestacao.dados` (UUID) na fase MPI seja um simples move, sem redesenho.
+3. **Onde ancorar a gestação e o lock** ✅ decidido: **colunas de verdade (pesquisáveis em SQL), em TABELA PRÓPRIA `gestacao_nativa`, não na `gestacao`-ETL** — ver §4.4. A `gestacao` é do ETL e o `--full` a apaga; estado digitado (gestante manual + DUM/DPP à mão + lock de IG) vai na `gestacao_nativa` (FK `paciente`, FK nullable p/ `gestacao`-ETL). Preferência do médico (colunas + SQL) preservada; só muda o "onde".
+   - **Implicação:** ancora no caminho **Postgres/ARIA (UUID)**. Requer **migração Alembic aditiva** (nova tabela — nunca alterar colunas ETL). Regras completas em §4.4.1.
+   - O histórico de redefinições (auditoria) vai para `EventoAuditoria` (já existe).
+
+---
+
+## Parte 4 — Visão do produto: IG definida como funcionalidade da ARia
+
+> Ditada pelo Dr. Rafael (2026-07-08). Esta é a espinha dorsal do módulo.
+
+### 4.1 Fluxo real de uso (o gatilho)
+
+1. Médico faz o exame no ViewPoint.
+2. Ao terminar, abre o paciente recém-examinado dentro da ARia.
+3. No **dashboard/identificação do paciente** existe (ou passará a existir) a pergunta **"é gestante?"**.
+4. **Se gestante → precisa ter IG definida.** Mesmo que já exista uma IG em algum exame anterior, ela **precisa ser definida uma vez** (a regra de ouro do lock, já combinada).
+5. **Se a IG ainda não está definida**, o paciente é levado **automaticamente** para a página avançada de definição de IG (a que vamos criar dentro da ARia).
+6. Nessa página o médico escolhe **como** definir, entre várias opções:
+   - por exames **anteriores** do paciente,
+   - por **DUM**,
+   - por **FIV**,
+   - por **exame** (US anterior com IG no dia),
+   - por **medidas biométricas** — inclusive as **medidas do exame de hoje** (o que ele acabou de fazer), que **pré-preenchem** a tabela.
+7. O médico confirma: **"IG definida = X". Ponto.**
+8. A partir daí **não se pergunta mais**. A IG é sempre calculada a partir daquele lock. Só muda se ele **explicitamente** quiser mudar (destravar/redefinir com motivo).
+
+### 4.2 Máquina de estados (dashboard do paciente)
+
+```
+Paciente aberto
+   │
+   ├─ Gestante? ── não ─────────────► (nada)
+   │
+   └─ sim
+        │
+        ├─ IG definida? ── não ──► redireciona p/ Página de IG (modo vinculado)
+        │                            └─ médico define ──► grava lock (colunas gestacao) ──► volta
+        │
+        └─ sim ──► mostra IG atual calculada (read-only)
+                     └─ botão "Alterar IG" ──► destravar/redefinir (motivo obrigatório → EventoAuditoria)
+```
+
+### 4.3 Dois modos da mesma página
+
+| Modo | Contexto | Pré-preenchimento | Grava? |
+|---|---|---|---|
+| **Vinculado** | Aberto a partir de um paciente | Puxa medidas do exame de hoje + histórico de US do paciente | Sim — grava o lock na `gestacao` daquele paciente |
+| **Avulso (calculadora)** | Aberto sem paciente | Nada (entrada manual) | Não — só calcula na tela; nada é persistido enquanto não vincular |
+
+A mesma tela serve para "calcular a IG de um paciente qualquer / usar como calculadora rápida" sem tocar em dado nenhum.
+
+### 4.4 Modelo de dados — ⚠️ TABELA PRÓPRIA, não colunas em `gestacao`
+
+> **Correção de arquitetura (recado da instância do Dr.web, 2026-07-09).** Ver §4.4.1 para a regra completa. Em uma frase: **a tabela `gestacao` é do ETL (VP→ASTRAIA→ARIA) e o `--full` é destrutivo — NÃO pôr dado digitado pelo médico lá.** O lock de IG é dado **nativo do Dr.web** (digitado), então mora em **tabela própria** com FK.
+
+Continua sendo **colunas de verdade, pesquisáveis em SQL** (preferência do médico mantida) — numa tabela nova `gestacao_nativa` que o ETL nunca toca.
+
+**Decisão (confirmada pela instância do Dr.web, 2026-07-09):** o estado digitado — marcação de gestante, DUM/DPP à mão, e o lock de IG — vive **tudo numa tabela nativa `gestacao_nativa`** com FK para `paciente` e um vínculo **opcional** para a `gestacao`-ETL (`gestacao_id` FK **nullable**) que permite "promover"/casar as duas quando surgir um exame correspondente. A ficha de pré-natal faz **UNION/JOIN** das duas fontes ao exibir. Uma única tabela nativa (não uma `gestacao_nativa` + uma `pre_natal_ig` separada) porque "gestante marcada + DUM/DPP à mão + como a IG foi definida" são o mesmo objeto editável.
+
+```
+Tabela nova: gestacao_nativa   (nativa Dr.web — o --full do ETL não a apaga)
+```
+
+| Coluna | Tipo | Significado |
+|---|---|---|
+| `id` | uuid PK | |
+| `paciente_id` | uuid FK→`paciente` | dona do registro (sempre presente) |
+| `gestacao_id` | uuid FK→`gestacao` **nullable** | vínculo opcional à gestação-ETL, quando casar |
+| `is_gestante` | bool | marcação manual "é gestante" (§4.6.1) |
+| `status` | text | ex.: `ongoing`, `encerrada` |
+| `dum_manual` | date | DUM informada à mão (quando aplicável) |
+| `dpp_manual` | date | DPP informada à mão |
+| **— lock de IG —** | | |
+| `ig_definida` | bool | se a IG foi travada (regra de ouro) |
+| `ig_metodo` | text | método (`dum`, `fiv5`, `us_anterior`, `ccn_robinson`, ...) |
+| `ig_ref_data` | date | data de referência do método |
+| `ig_dias_na_ref` | int | IG em dias na data de referência |
+| `dum_derivada` | date | DUM calculada no lock |
+| `dpp_derivada` | date | DPP calculada no lock — alimenta timeline, refs de lab |
+| `ig_definida_em` | timestamptz | quando travou |
+| `ig_definida_por` | text | quem travou |
+| `ig_descricao` | text | frase legível do racional |
+
+Tudo do lock é reconstruível de `{ig_metodo, ig_ref_data, ig_dias_na_ref}`. Redefinições/destravamentos → `EventoAuditoria` (já existe). **Nunca** gravar `dum`/`dpp` nas colunas da `gestacao`-ETL.
+
+**Por que `gestacao_nativa` e não linhas `origem='dr_web'` dentro da `gestacao`** (registro da justificativa da instância):
+1. `--full` deleta a tabela inteira e reinsere da fonte; "preservar por `WHERE origem <> 'dr_web'`" é invariante frágil — um único script que esqueça o filtro apaga a gestação nativa do médico.
+2. Semântica diferente: "gestante marcada sem exame ainda" ≠ `gestacao` derivada de exames (DUM/DPP/corionicidade do banco de imagem). Não misturar dado-de-verdade com estado-clínico-editável.
+3. Consistência: o `CLAUDE.md` (Status 2026-07-09) já fixou que estado pré-natal nativo vai em tabela própria com FK — mesma regra aqui.
+
+**Desacoplado do import VP→ARIA:** o `sync_vp` só escreve linhas `origem='viewpoint'` e nunca cria gestação nativa. Logo a `gestacao_nativa` é item do módulo pré-natal (quando for mexer nele) e **não bloqueia** a importação automática em construção.
+
+#### 4.4.1 Regras do ETL a respeitar (registro literal do recado)
+
+O ETL é **dono** de: `gestacao`, `exame`, `feto`, `medida`, `achado`, `laudo` (tudo que vem do VP/Astraia). O pré-natal cria **tabelas próprias** para o que é digitado no Dr.web.
+
+✅ **Seguro:** adicionar **colunas novas via Alembic, nullable ou com default**. O ETL escreve só as colunas que conhece; coluna nova fica NULL e não quebra. Re-rodar `etl_exames --all --commit` continua funcionando (idempotente + RESUME).
+
+⚠️ **Duas armadilhas:**
+1. **Nunca** renomear/dropar/pôr NOT-NULL-sem-default nas colunas que o ETL escreve (`exame`, `gestacao`, `feto`, `medida`, `achado`, `laudo`).
+2. O **`--full` é destrutivo**: apaga e reinsere essas tabelas da fonte. Então **estado pré-natal digitado pelo médico NÃO mora em coluna dessas tabelas** — vai em tabela própria (com FK pra `gestacao`/`paciente`). Assim um `--full` futuro não apaga o dado. (Re-run normal/incremental é insert-only, não toca linhas existentes — só o `--full` mexe.)
+
+**Regra de ouro:** ETL dono de `gestacao/exame/feto/medida/achado/laudo`; pré-natal em tabelas próprias → mexo à vontade sem afetar a importação.
+
+**Status da migração em curso (paralela):** a instância do Dr.web está numa migração cuja Fase 1 vai reportar um dry-run; até lá tudo da migração anterior está íntegro e no ar, e dá pra mexer no pré-natal (sempre com tabelas próprias pro estado digitado).
+
+### 4.5 A camada ARia (IA) consome a IG definida
+
+Como é campo estruturado na tabela, a IG travada vira um **fato que a ARia-IA lê e usa** nos fluxos automáticos:
+- resumos clínicos e assistente (Telegram tool-use) passam a saber a IG atual sem recalcular ad-hoc;
+- extração de biometria de laudos/US pode **sugerir** travar a IG quando ainda não definida (proposta, nunca automático — respeita a regra de ouro);
+- alertas de janela de exame (morfo 1T vencendo, vacina) derivam da IG travada.
+
+### 4.6 Decisões de desenho (fechadas 2026-07-09)
+
+1. **"É gestante?"** ✅ **Híbrido**: mostra automaticamente se houver `gestacao` ativa (outcome `ongoing`); se não houver, o médico pode **marcar manualmente** no dashboard, e isso **cria** a linha `gestacao`.
+2. **Gestante sem IG definida** ✅ **Card/badge "Definir IG"** bem visível no dashboard (não redireciona sozinho) — o médico clica quando quiser. Menos intrusivo.
+3. **Fonte do pré-preenchimento** ✅ **ViewPoint** via `viewpoint_exams.py` (extrai BPD/HC/AC/FL do exame). Funciona mesmo sem ETL rodado no exame do dia.
+4. **Múltiplas gestações**: a "gestação atual" a definir é a **`ongoing`** (uma só ativa por vez; `get_active_pregnancy` já resolve).
+5. **Modo avulso** ✅ **Item de menu separado** "Calculadora IG" no menu lateral, sempre disponível (`requirePatient:false`), independente do fluxo de pré-natal. A tela vinculada (dentro do paciente) e a avulsa compartilham o mesmo componente de cálculo.
+
+### 4.7 Onde cada peça encosta no código (mapa de implementação)
+
+| Peça | Arquivo/alvo | Ação |
+|---|---|---|
+| Tabela nativa (gestante manual + lock IG) | `backend/db/models.py` (nova classe `GestacaoNativa`, FK→`paciente` + FK nullable→`gestacao`) + migração aditiva `backend/alembic/versions/` — **NUNCA** alterar colunas ETL (ver §4.4.1) | criar |
+| Ficha pré-natal (exibição) | serviço faz UNION/JOIN `gestacao` (ETL) + `gestacao_nativa` | criar |
+| Fórmulas Python | `backend/modules/pre_natal/biometria.py` (port de `assets/js/core`) | criar |
+| Serviço de IG | `backend/modules/pre_natal/service.py` (métodos + set/unlock, grava colunas, audita em `EventoAuditoria`) | criar |
+| Flag gestante manual → cria gestação | serviço + endpoint no dashboard/`historia` | criar |
+| Prefill exame de hoje | reusa `backend/services/viewpoint_exams.py` | reusar |
+| Endpoints | `backend/routers/pre_natal.py` (`GET .../ig`, `POST .../ig/set`, `POST .../ig/unlock`) + registrar em `main.py` | criar |
+| Card "Definir IG" no dashboard | `frontend/src/pages/PatientPage.tsx` (ou Dashboard) | editar |
+| Página de IG (vinculada + avulsa) | `frontend/src/pages/IgCalculatorPage.tsx` + rota em `App.tsx` | criar |
+| Item de menu "Calculadora IG" | `frontend/src/components/layout/AppShell.tsx` (`NAV_ITEMS`, `requirePatient:false`) | editar |
+| Goldens compartilhados | copiar `tests/biometria-golden.json` → `backend/tests/` + `test_biometria_golden.py` | criar |
