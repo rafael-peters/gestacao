@@ -326,8 +326,13 @@
   /**
    * Peso esperado para IG (Intergrowth-21st p50, Stirnemann 2017).
    * Sem biometria — só IG em semanas.
+   *
+   * FAIXA DE VALIDADE: ~22–42 sem. O polinômio é centrado em 40 sem e
+   * extrapola MAL para IG precoce (ex.: 20 sem → ~1016 g, irreal — o p50 real
+   * é ~330 g). Fora da faixa retorna null em vez de um número enganoso.
    */
   function pesoEsperadoParaIG(ig) {
+    if (ig == null || isNaN(ig) || ig < 22 || ig > 42) return null;
     const p50 = 3459.382
                 + 156.069 * (ig - 40)
                 - 11.784 * Math.pow(ig - 40, 2)

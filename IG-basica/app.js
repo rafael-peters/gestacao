@@ -138,7 +138,7 @@
     return `${dd}/${mm}/${d.getFullYear()}`;
   }
 
-  // parseFlexDate e isoToShort vêm de GAMethods (lib/ga-methods.js)
+  // parseFlexDate e isoToShort vêm de GAMethods (assets/js/core/ga-methods.js)
   const parseFlexDate = GAMethods.parseFlexDate;
   const isoToShort = GAMethods.isoToShort;
   function toast(msg, tipo) {

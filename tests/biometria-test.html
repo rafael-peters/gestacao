@@ -107,10 +107,34 @@
                 }
                 const actual = fn(...tc.in);
                 const diff = Math.abs(actual - tc.out_dias);
-                const ok = diff <= (meta.tolerancia_dias || 1);
-                sec1.appendChild(mkRow(tc.fn, ok,
+                const tol = tc.tol_dias != null ? tc.tol_dias : (meta.tolerancia_dias || 1);
+                const ok = diff <= tol;
+                const label = tc.source === 'literatura' ? `${tc.fn} ⚓` : tc.fn;
+                sec1.appendChild(mkRow(label, ok,
                     { in: JSON.stringify(tc.in), note: tc.note },
-                    tc.out_dias, actual, diff));
+                    `${tc.out_dias} (±${tol})`, actual, diff));
+                if (ok) pass++; else fail++; total++;
+            }
+
+            // --- Biometria esperada para IG (âncoras Intergrowth p50) ---
+            const secBE = mkSection('Biometria esperada p/ IG — âncoras Intergrowth');
+            for (const tc of (golden.biometria_esperada || [])) {
+                const fn = Biometria[tc.fn];
+                if (!fn) {
+                    secBE.appendChild(mkRow(tc.fn, false,
+                        { in: JSON.stringify(tc.in), note: tc.note },
+                        tc.out_mm, 'função não encontrada', 'fn ausente'));
+                    fail++; total++; continue;
+                }
+                const res = fn(...tc.in);
+                const actual = res[tc.campo || 'p50'];
+                const diff = Math.abs(actual - tc.out_mm);
+                const tol = tc.tol_mm != null ? tc.tol_mm : (meta.tolerancia_mm || 1);
+                const ok = diff <= tol;
+                const label = tc.source === 'literatura' ? `${tc.fn} ⚓` : tc.fn;
+                secBE.appendChild(mkRow(label, ok,
+                    { in: JSON.stringify(tc.in) + ' .' + (tc.campo || 'p50'), note: tc.note },
+                    `${tc.out_mm}mm (±${tol})`, actual + 'mm', diff.toFixed(1) + 'mm'));
                 if (ok) pass++; else fail++; total++;
             }
 
@@ -121,10 +145,12 @@
                 if (!fn) { fail++; total++; continue; }
                 const actual = fn(...tc.in);
                 const pct = Math.abs((actual - tc.out_g) / tc.out_g * 100);
-                const ok = pct <= (meta.tolerancia_peso_pct || 1);
-                sec2.appendChild(mkRow(tc.fn, ok,
+                const tol = tc.tol_pct != null ? tc.tol_pct : (meta.tolerancia_peso_pct || 1);
+                const ok = pct <= tol;
+                const label = tc.source === 'literatura' ? `${tc.fn} ⚓` : tc.fn;
+                sec2.appendChild(mkRow(label, ok,
                     { in: JSON.stringify(tc.in), note: tc.note },
-                    tc.out_g + ' g', actual + ' g', pct.toFixed(2) + '%'));
+                    `${tc.out_g} g (±${tol}%)`, actual + ' g', pct.toFixed(2) + '%'));
                 if (ok) pass++; else fail++; total++;
             }
 

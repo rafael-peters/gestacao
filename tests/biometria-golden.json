@@ -1,9 +1,11 @@
 {
   "_meta": {
-    "descricao": "Casos de referência para validar paridade entre biometria.js e o VBA de Pregnancy2023.xlsm. Valores calculados diretamente das fórmulas das referências bibliográficas. Tolerância padrão: ±1 dia (biometria) ou ±1% (peso).",
+    "descricao": "Casos de referência para validar paridade entre biometria.js e o VBA de Pregnancy2023.xlsm. Dois tipos de caso: (1) derivados da fórmula (source ausente) — regressão JS==fórmula implementada, tolerância apertada; (2) ÂNCORA (source='literatura') — valores de landmarks/tabelas publicadas (Intergrowth-21st, Robinson), validação cruzada real fórmula==literatura, com tol_* própria por caso. Cada caso pode sobrepor a tolerância padrão via tol_dias / tol_pct / tol_mm.",
     "gerado_em": "2026-04-17",
+    "atualizado_em": "2026-07-09",
     "tolerancia_dias": 1,
-    "tolerancia_peso_pct": 1.0
+    "tolerancia_peso_pct": 1.0,
+    "tolerancia_mm": 1.0
   },
 
   "biometria_para_ig": [
@@ -39,14 +41,29 @@
     { "fn": "igDeTCD", "in": [30], "out_dias": 184, "note": "TCD 30mm" },
 
     { "fn": "igDeCC_CF", "in": [80, 10], "out_dias": 91, "note": "CC+CF 80+10 → 13+0 (confere Excel S23)" },
-    { "fn": "igDeCC_CF", "in": [150, 25], "out_dias": 126, "note": "CC+CF 150+25 → 18+0" }
+    { "fn": "igDeCC_CF", "in": [150, 25], "out_dias": 126, "note": "CC+CF 150+25 → 18+0" },
+
+    { "fn": "igDeCCN_Robinson", "in": [84], "out_dias": 98, "tol_dias": 2, "source": "literatura", "note": "ÂNCORA: limite superior de validade Robinson = CRL 84mm ≈ 14+0" },
+    { "fn": "igDeCCN_Intergrowth", "in": [45], "out_dias": 80, "tol_dias": 3, "source": "literatura", "note": "ÂNCORA: Intergrowth-21st CRL 45mm ≈ 11+3" }
+  ],
+
+  "biometria_esperada": [
+    { "fn": "dbpParaIG", "in": [20], "campo": "p50", "out_mm": 48,  "tol_mm": 2, "source": "literatura", "note": "ÂNCORA: Intergrowth DBP p50 @20s ≈ 48mm" },
+    { "fn": "ccParaIG", "in": [20], "campo": "p50", "out_mm": 174, "tol_mm": 4, "source": "literatura", "note": "ÂNCORA: Intergrowth HC p50 @20s ≈ 172-176mm" },
+    { "fn": "caParaIG", "in": [20], "campo": "p50", "out_mm": 147, "tol_mm": 4, "source": "literatura", "note": "ÂNCORA: Intergrowth AC p50 @20s ≈ 146-148mm" },
+    { "fn": "cfParaIG", "in": [20], "campo": "p50", "out_mm": 32,  "tol_mm": 3, "source": "literatura", "note": "ÂNCORA: Intergrowth FL p50 @20s ≈ 31-33mm" },
+    { "fn": "dbpParaIG", "in": [30], "campo": "p50", "out_mm": 79,  "tol_mm": 3, "source": "literatura", "note": "ÂNCORA: Intergrowth DBP p50 @30s ≈ 78-80mm" },
+    { "fn": "cfParaIG", "in": [30], "campo": "p50", "out_mm": 57,  "tol_mm": 3, "source": "literatura", "note": "ÂNCORA: Intergrowth FL p50 @30s ≈ 56-58mm" }
   ],
 
   "peso_fetal": [
     { "fn": "pesoHadlock_HC_AC_FL", "in": [200, 180, 35], "out_g": 474, "note": "HC+AC+FL" },
     { "fn": "pesoHadlock_DBP_HC_AC_FL", "in": [50, 200, 180, 35], "out_g": 469, "note": "4C" },
     { "fn": "pesoHadlock_AC_FL", "in": [180, 35], "out_g": 480, "note": "2C (coef. 0.005281/0.01938/0.00004 em mm)" },
-    { "fn": "pesoIntergrowth_HC_AC", "in": [300, 320], "out_g": 2518, "note": "HC+AC Intergrowth (a termo médio)" }
+    { "fn": "pesoIntergrowth_HC_AC", "in": [300, 320], "out_g": 2518, "note": "HC+AC Intergrowth (a termo médio)" },
+
+    { "fn": "pesoEsperadoParaIG", "in": [40], "out_g": 3459, "tol_pct": 1, "source": "literatura", "note": "ÂNCORA: Intergrowth/Stirnemann EFW p50 @40+0 ≈ 3459g" },
+    { "fn": "pesoEsperadoParaIG", "in": [37], "out_g": 2859, "tol_pct": 3, "source": "literatura", "note": "ÂNCORA: Intergrowth EFW p50 @37s ≈ 2859g" }
   ],
 
   "formatacao": [
