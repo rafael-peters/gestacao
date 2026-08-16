@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instru&ccedil;&otilde;es para a AI &mdash; Dr. Rafael Peters</title>
+<meta name="description" content="Como usar a intelig&ecirc;ncia artificial para entender seus exames e tirar d&uacute;vidas, com fontes confi&aacute;veis.">
+<meta name="theme-color" content="#305171">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#305171; --azul-esc:#223B54; --azul-clara:#EAEFF4;
+  --cinza:#DADADA; --cinza-txt:#6E7C8A; --filete:#C9CFD6;
+  --ink:#222222; --papel:#FBFBFC;
+  --sombra:0 1px 2px rgba(34,59,84,.05), 0 10px 28px -14px rgba(34,59,84,.32);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--papel); color:var(--ink);
+  font-family:'Poppins',Montserrat,'Century Gothic',Verdana,sans-serif;
+  font-size:16.5px; line-height:1.6; font-weight:300;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.wrap{max-width:520px;margin:0 auto;padding:0 20px 56px}
+
+header{
+  background:var(--azul); color:#fff; margin:0 -20px 28px; padding:30px 20px 28px;
+  position:relative;
+}
+header::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:5px;
+  background:var(--cinza);
+}
+.logo{display:block;width:172px;height:auto;margin:0 0 24px}
+header h1{
+  font-weight:600; font-size:29px; line-height:1.18; margin:0 0 10px; letter-spacing:-.015em;
+}
+header p{margin:0;color:#C6D4E2;font-size:15.5px;line-height:1.55;font-weight:300}
+
+h2{
+  font-size:19px; font-weight:600; color:var(--azul);
+  margin:34px 0 4px; letter-spacing:-.01em;
+}
+.lede{color:var(--cinza-txt);font-size:14.5px;margin:0 0 16px;line-height:1.5}
+
+.btn{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  width:100%; border:none; cursor:pointer; text-decoration:none;
+  padding:16px 20px; border-radius:12px; margin-bottom:10px;
+  font-family:inherit; font-size:16.5px; font-weight:500; text-align:left;
+  box-shadow:var(--sombra); transition:transform .12s ease;
+}
+.btn:active{transform:translateY(1px) scale(.995)}
+.btn .arrow{font-size:15px;opacity:.6;flex-shrink:0}
+.btn small{display:block;font-weight:300;font-size:13px;opacity:.78;margin-top:1px}
+.btn-primary{background:var(--azul);color:#fff}
+.btn-ghost{background:#fff;color:var(--azul);border:1.5px solid var(--filete);box-shadow:none}
+.btn-copy{background:#fff;color:var(--azul);border:1.5px dashed var(--azul);box-shadow:none}
+
+.steps{counter-reset:s;list-style:none;margin:0 0 4px;padding:0}
+.steps li{
+  counter-increment:s; position:relative; padding-left:36px; margin-bottom:11px;
+  font-size:15.5px;
+}
+.steps li::before{
+  content:counter(s); position:absolute; left:0; top:2px;
+  width:23px;height:23px;border-radius:50%;background:var(--azul-clara);color:var(--azul);
+  font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;
+}
+
+.alert{
+  background:var(--azul-esc); color:#fff; border-radius:14px;
+  padding:20px 21px; margin:32px 0;
+}
+.alert .tag{
+  font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+  color:#9FB8CF;margin:0 0 9px;
+}
+.alert p{margin:0 0 11px;font-size:15px;line-height:1.55;color:#DCE6EF;font-weight:300}
+.alert p:last-child{margin-bottom:0}
+.alert b{color:#fff;font-weight:600}
+
+.sources{list-style:none;margin:0;padding:0;border-top:1px solid var(--filete)}
+.sources li{border-bottom:1px solid var(--filete)}
+.sources a{display:block;padding:14px 2px;text-decoration:none;color:var(--ink)}
+.sources .name{font-weight:500;font-size:15.5px;color:var(--azul);display:block}
+.sources .what{font-size:14px;color:var(--cinza-txt);margin-top:1px;line-height:1.45;display:block}
+
+details{margin-top:28px;border-top:1px solid var(--filete);padding-top:16px}
+summary{cursor:pointer;font-weight:500;color:var(--azul);font-size:14.5px;list-style:none;padding:4px 0}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+  ";font-weight:300}
+details[open] summary::before{content:"\2212  "}
+pre{
+  white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--filete);
+  border-radius:10px;padding:15px;font-family:ui-monospace,Menlo,monospace;
+  font-size:12px;line-height:1.6;color:var(--ink);margin:13px 0 0;max-height:300px;overflow:auto;
+}
+
+footer{
+  margin-top:38px;padding-top:18px;border-top:3px solid var(--azul);
+  font-size:13px;color:var(--cinza-txt);line-height:1.55;
+}
+footer strong{color:var(--azul);font-size:14.5px;font-weight:600;display:block;margin-bottom:2px}
+
+#toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);
+  background:var(--azul-esc);color:#fff;padding:13px 22px;border-radius:99px;
+  font-size:15px;font-weight:500;opacity:0;transition:.25s ease;pointer-events:none;z-index:9;
+  box-shadow:0 8px 30px -8px rgba(0,0,0,.45);
+}
+#toast.on{transform:translate(-50%,0);opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <svg class="logo" role="img" aria-label="Rafael Peters" xmlns="http://www.w3.org/2000/svg" viewBox="174 391 731 300"><defs><style>
+      .rp-l {
+        fill: #fff;
+      }
+    </style></defs><g><path class="rp-l" d="M610.04,394.37c25.39,34.88,40.67,81.44,27.48,123.97-9.68,32.07-35.63,58.68-67.41,69.26-76.16,25.03-148.86-40.23-137.06-118.47,2.18-16.28,7.43-32.07,14.43-46.84,4.62-9.86,10.31-19.2,16.75-27.92l.32.22c-23.83,35.15-38.45,81.08-24.93,122.81,13.1,41.71,53.57,72.27,97.52,71.81,43.95.46,84.43-30.09,97.52-71.81,14.01-41.89-2.12-88.01-24.62-123.04h0Z"/><path class="rp-l" d="M643.61,431.05c14.5,32.17,16.74,72.14,1.55,104.46-4.87,10.77-11.53,20.5-19.5,28.43l-.26-.26c7-8.83,12.92-18.72,17.26-29.44,8.85-21.38,11.48-45.63,8.38-68.86-1.49-11.65-4.2-23.1-7.76-34.19l.33-.13h0Z"/><g><path class="rp-l" d="M532.91,552.99c.12-.25.4-.72.54-.97.66-1.1,1.65-1.86,2.68-2.08,1.82-.28,3.59.19,5.38.76,1.39.45,2.82,1.02,4.22,1.57.59.23,1.2.48,1.79.71,3.22,1.16,6.67,1.43,9.96.77,3.4-.61,6.24-2.4,7.79-4.93,1.33-2.17,1.6-4.72.8-7.33-.9-3.88-3.93-6.55-7.7-6.8-1.16-.08-2.26,0-3.34.27l-.17.04-.12.14c-2.21,2.75-4.58,3.57-7.27,2.53-1.15-.43-2.24-.95-3.42-1.52-1.1-.52-2.22-1.04-3.38-1.48,2.53-5.74,6.98-10.73,12.74-14.17,2.48-1.52,5.26-2.64,7.88-3.62,2.1-.72,5.26-1.64,8.32-1.29.99.18,1.79.14,2.48-.03l.37.04v-.14c1.41-.49,2.32-1.64,3.38-2.98l.22-.28c1.9-2.48,3.74-5.34,5.66-8.7l.19.05c2.08.63,4.35,1.3,6.63,1.3.99,0,1.97-.12,2.95-.44,1.42-.61,2.77-1.32,4.08-2.01l1.53-.81c2.79-1.47,5.66-2.99,7.85-5.43l.13-.14c1.06-1.2,2.22-2.55,2.57-4.26,2.36.83,4.94,1.43,7.52,1.43,2.02,0,4.05-.37,5.97-1.32l.48-.23-.49-.94-.4.1c-6.19,1.64-12.55-.94-18.7-3.44-1.21-.5-2.41-.99-3.59-1.43l-.39-.14-.59.86.45.3c1.61,1.07,3.35,2.04,5.33,2.99.99.46,2.08.94,3.24,1.39-.48,1.29-1.6,2.3-2.68,3.26l-.23.21c-1.13.98-2.44,1.87-3.97,2.68-1.02.48-2.23,1.08-3.51,1.7-2,.99-4.06,2.01-5.6,2.67-2.09.72-5,.03-7.57-.58-.46-.12-.92-.23-1.34-.32-2.06-.53-4.18-1.16-6.22-1.75-1.24-.36-2.48-.74-3.73-1.08l-.41-.12-.5,1.02.48.22c3.19,1.56,6.19,2.8,9.18,3.82-.52.63-1.02,1.25-1.52,1.87-1.55,1.9-3.13,3.86-4.78,5.66l-.45.46c-.57.61-1.11,1.17-1.7,1.59-.25.13-.36.13-.75.1-.22-.03-.98-.12-1.19-.15-.89-.14-1.79-.18-2.68-.15-.19-.08-.39-.15-.59-.22-.7-.26-1.41-.52-2.13-.8l-1.46-.5c-3.71-1.32-7.57-2.67-11.61-3.39l-.37-.06-.52.94.46.25c1.51.84,3.13,1.64,4.95,2.44,2.01.88,3.91,1.61,5.74,2.23-1.23.34-2.36.74-3.33,1.11-9.7,3.66-16.93,11.16-19.23,19.77-.26-.08-.53-.17-.8-.23-4.89-1.33-9.59.41-13.49,2.99.84-2.91,1.25-5.98,1.17-9.17-.03-2.89-.54-5.65-1.48-8.2,1.77-.75,3.71-1.25,5.97-1.5.79-.1,1.6-.18,2.42-.25,2.79-.23,5.66-.48,8.07-2.14,1.02-.75,1.84-1.79,2.37-3,1.03-2.36,2.18-4.27,3.52-5.87,3.31-4.18,7.21-3.65,12.14-2.97l.54.06c2.26.23,4.82.5,6.95-.89.97-.7,1.77-1.73,2.37-3.07.22-.53.32-1.04.44-1.55.13-.62.25-1.21.57-1.68.55-.88,1.44-1.59,2.33-2.21,3.31-2.33,6.38-3.43,9.41-3.31,1.68-.05,3.3.28,5.02.62,1.77.36,3.6.72,5.49.64,3.4-.27,4.11-4.5,4.36-5.89l.08-.55c.49-3.24,1.01-6.59,4.35-7.54,2.55-.88,4.93.46,7.23,1.77,2.15,1.23,4.19,2.37,6.05,1.32l.46-.27-.63-1.04-.44.22c-.39.19-.84.25-1.24.15-1.1-.3-2.02-.92-3.03-1.59-.44-.3-.89-.59-1.34-.85-3.37-2.24-6.99-2.57-9.67-.85-2.32,1.29-3.25,4.13-3.53,5.26-.23.8-.39,1.64-.53,2.45-.3,1.61-.58,3.15-1.47,4.31-.25.3-.37.36-.93.43-.81.06-1.96-.15-2.86-.34-7.48-1.84-12.52-1.86-19.28,3.19-1.35.95-3.04,2.82-3.3,4.89-.21,1.1-.31,1.52-.93,2.33-1.1,1.68-3.82,1.38-6.99,1.03-3.57-.39-7.63-.83-10.68,1.46-3.56,2.54-5.51,6.59-6.67,9.41-1.28,3.25-4.84,3.74-8.27,4.2-.93.13-1.81.26-2.63.43-2.32.37-4.4,1.06-6.23,1.99-2.24-5.15-6.29-9.38-11.74-11.97-.41-.21-.85-.4-1.29-.59,1.87-1.64,3.48-3.86,4.91-6.74.57-1.1.86-2.35,1.11-3.49.92-3.35,4.4-4.76,7.76-6.11.74-.3,1.46-.59,2.14-.89,2.1-.93,5.29-2.33,4.28-6.29-.27-1.59-1.12-2.75-2.41-3.46,6.36-7.11,7.26-19.33,1.56-27.73-6.13-9.44-20.18-19.73-40.69-20.11h-1.97c-1.55.01-3.11.08-4.72.22-10.14,1.07-24.18,9.21-30.42,28.64-2.73,8.81-2.91,19.02-.54,29.52.95,3.79,1.74,7.75,2.51,11.57,2.24,11.17,4.55,22.72,11.13,32.51.27.4.81,1.12,1.34,1.82.43.57.85,1.12,1.12,1.5.26.31.63.75,1.03,1.21.58.68,1.21,1.42,1.61,1.86,9.4,9.85,21.65,17.96,36.42,24.13,3.43,1.38,6.63,2.06,9.53,2.06,3.68,0,6.87-1.1,9.47-3.28l1.13-1.07c.48-.49.94-1.02,1.37-1.61,1.43-1.83,2.49-3.92,3.52-5.93l.59-1.16ZM531.08,550.54c-.52.88-1.02,1.82-1.51,2.73-.92,1.74-1.87,3.55-3.07,5.03-4.81,6.49-12.48,5.13-18.08,2.85-11.61-4.85-21.91-11.23-30.59-18.97-2.33-2.06-4.78-4.64-7.08-7.44-7.39-9.18-10.14-20.54-12.72-33.35-.49-2.68-1.13-5.39-1.74-8.01-.94-4.01-1.92-8.16-2.39-12.32-.77-7.4-.21-14.24,1.68-20.3,3.16-10.14,9.98-19.03,18.24-23.82,7.17-4,17.26-4.45,29.97-1.37,12.55,3.15,26.86,12.6,28.62,25.95.59,5.17-.43,12.03-4.78,16.79-.84-.23-1.79-.34-2.86-.28-2.44.08-4.82.5-7.13.93l-.84.15c-8.16,1.17-14.16,7.02-15.41,14.95-.79,1.13-1.95,1.64-3.8,1.64h-.01c-1.57-.08-3.24-.3-4.84-.5-5.47-.74-11.12-1.5-15.66,3.34l-.34.35.32.36.03.99.88-.79c4.27-3.87,9.12-2.95,14.25-1.97,1.72.32,3.48.66,5.22.8,1.23.12,2.4-.06,3.44-.46l.45-.19c1.16-.55,2.12-1.41,2.73-2.49l.06-.18c1.11-6.76,6.29-11.71,13.22-12.63l.18-.04c2.4-.41,4.89-.85,7.33-.95,2.45-.08,3.28.27,3.42,2.48.01.14-.03.35-.44.68-.62.46-1.37.83-2.09,1.15l-2.35,1.01c-4,1.68-8.67,4.22-9.18,8.98-.45,2.45-1.79,4.62-3.17,6.59-.75,1.02-1.57,1.86-2.48,2.55l-.13-.05-.06.19c-.3.22-.58.41-.89.59-1.5.94-3.15,1.66-4.76,2.37-1.46.64-2.98,1.32-4.4,2.15-1.19.7-3.19,2.21-3.13,4.55v.52h1.23l.05-.46c.28-2.46,3.13-3.48,5.65-4.38.61-.22,1.17-.43,1.66-.63,1.9-.71,3.98-1.5,5.84-2.7,2.09,1.47,4.33,3.17,6.27,5.08,5.83,5.62,8.32,13.98,7.6,25.51l-.03.4.09.04c-1.21.9-2.33,1.86-3.31,2.8l-.37.35.84.94.39-.35c3.11-2.72,7.33-5.92,12.34-6.46,1.88-.23,3.68.1,5.42.68l-.04.19,1.13.35.04-.13c1.21.49,2.41,1.07,3.59,1.65,1.04.52,2.13,1.04,3.24,1.51,1.96.72,3.71.81,5.16.28,1.61-.46,3.21-1.93,4-2.84,2.41-.44,5.58.27,6.99,2.89,1.41,2.63,1.61,5.13.61,7.22-1.07,2.19-3.38,3.71-6.53,4.29-3.2.59-6.65.15-9.78-1.25-1.59-.66-3.22-1.34-4.89-1.91-5.39-1.92-9.18-1.12-11.28,2.36Z"/><path class="rp-l" d="M459.44,446.89c23.15-45.64,83.68-60.34,125.6-31.36,61.15,42.07,42.5,134.08-29.21,150.93-15.84,3.66-32.69,2.86-48.09-2.42l.92-2.69c14.88,5.13,31.21,5.91,46.54,2.38,69.43-16.27,87.51-105.25,28.35-146.01-26.04-18.07-62.28-19.33-89.6-3.33-13.66,7.84-25.04,19.63-32.26,33.65l-2.25-1.16Z"/><path class="rp-l" d="M619.54,476.21l-.16.15c-.36.35-1.33,1.25-2.52,2.15-1.19.9-2.62,1.8-3.82,2.16l.37,1.23c1.69-.51,3.41-1.71,4.75-2.77,1.34-1.06,2.28-2,2.29-2.01l-.91-.91Z"/></g><path class="rp-l" d="M661.74,454.87c8.2,27.35,5.92,60.82-7.12,84.51,0,0-.26-.18-.26-.18,1.19-3.22,2.28-6.5,3.27-9.84,4.88-16.73,6.85-34.96,6.02-52.95-.34-7.2-1.1-14.38-2.2-21.46l.28-.08h0Z"/></g><g><path class="rp-l" d="M224.59,684.89l-15.42-21.6c-2.03.28-4.06.46-6.28.46h-18.46v21.14h-4.71v-64.62h23.17c16.25,0,26.03,8.12,26.03,21.79,0,10.25-5.54,17.35-15.14,20.22l16.15,22.62h-5.35ZM202.9,659.59c13.85,0,21.23-6.46,21.23-17.54s-7.39-17.54-21.23-17.54h-18.46v35.08h18.46Z"/><path class="rp-l" d="M286.17,666.7h-37.48l-8.22,18.18h-5.08l29.72-64.62h4.71l29.72,64.62h-5.08l-8.31-18.18ZM284.41,662.73l-16.99-37.29-16.89,37.29h33.88Z"/><path class="rp-l" d="M315.99,624.52v27.6h34.43v4.25h-34.43v28.52h-4.71v-64.62h43.2v4.25h-38.49Z"/><path class="rp-l" d="M406.37,666.7h-37.48l-8.22,18.18h-5.08l29.72-64.62h4.71l29.72,64.62h-5.08l-8.31-18.18ZM404.61,662.73l-16.98-37.29-16.89,37.29h33.88Z"/><path class="rp-l" d="M476.07,680.64v4.25h-44.59v-64.62h43.2v4.25h-38.49v25.48h34.43v4.15h-34.43v26.49h39.88Z"/><path class="rp-l" d="M493.24,620.27h4.71v60.37h37.2v4.25h-41.91v-64.62Z"/><path class="rp-l" d="M597.83,642.79c0,14.03-10.15,22.52-26.95,22.52h-15.97v19.57h-9.23v-64.62h25.2c16.8,0,26.95,8.49,26.95,22.52ZM588.6,642.79c0-9.23-6.18-14.49-18-14.49h-15.69v28.99h15.69c11.82,0,18-5.26,18-14.49Z"/><path class="rp-l" d="M658.3,676.86v8.03h-46.89v-64.62h45.6v8.03h-36.37v19.85h32.4v7.85h-32.4v20.86h37.66Z"/><path class="rp-l" d="M686.09,628.3h-22.15v-8.03h53.45v8.03h-22.15v56.59h-9.14v-56.59Z"/><path class="rp-l" d="M774.35,676.86v8.03h-46.89v-64.62h45.6v8.03h-36.37v19.85h32.4v7.85h-32.4v20.86h37.66Z"/><path class="rp-l" d="M832.51,684.89l-13.94-19.85c-1.29.09-2.68.19-4.06.19h-15.97v19.66h-9.23v-64.62h25.2c16.8,0,26.95,8.49,26.95,22.52,0,9.97-5.17,17.17-14.22,20.4l15.32,21.69h-10.06ZM832.23,642.79c0-9.23-6.18-14.49-18-14.49h-15.69v29.08h15.69c11.82,0,18-5.35,18-14.59Z"/><path class="rp-l" d="M850.52,677.5l3.42-7.2c4.8,4.34,13.02,7.48,21.32,7.48,11.17,0,15.97-4.34,15.97-9.97,0-15.79-39.14-5.82-39.14-29.82,0-9.97,7.75-18.46,24.74-18.46,7.57,0,15.42,2.03,20.77,5.72l-3.05,7.39c-5.63-3.6-12-5.26-17.72-5.26-10.99,0-15.69,4.62-15.69,10.25,0,15.79,39.14,5.91,39.14,29.63,0,9.88-7.94,18.37-25.02,18.37-9.88,0-19.57-3.32-24.74-8.12Z"/></g></svg>
+  <h1>Instru&ccedil;&otilde;es para a AI</h1>
+  <p>Para voc&ecirc; tirar d&uacute;vidas sobre exames, sintomas, rem&eacute;dios ou gesta&ccedil;&atilde;o &mdash; com a intelig&ecirc;ncia artificial olhando para as fontes certas.</p>
+</header>
+
+<h2>Abra j&aacute; configurado</h2>
+<p class="lede">Toque em uma das op&ccedil;&otilde;es abaixo. As instru&ccedil;&otilde;es v&atilde;o junto &mdash; &eacute; s&oacute; escrever a sua pergunta.</p>
+
+<a class="btn btn-primary" id="go-gpt" href="#" target="_blank" rel="noopener">
+  <span>Abrir no ChatGPT<small>O mais conhecido</small></span><span class="arrow">&rarr;</span>
+</a>
+<a class="btn btn-ghost" id="go-gemini" href="#" target="_blank" rel="noopener">
+  <span>Abrir no Gemini<small>Do Google</small></span><span class="arrow">&rarr;</span>
+</a>
+<a class="btn btn-ghost" id="go-claude" href="#" target="_blank" rel="noopener">
+  <span>Abrir no Claude<small>Da Anthropic</small></span><span class="arrow">&rarr;</span>
+</a>
+
+<h2>Ou copie o texto</h2>
+<p class="lede">Para usar em outro aplicativo: copie e cole antes de escrever a sua pergunta.</p>
+<button class="btn btn-copy" id="copy">
+  <span>Copiar as instru&ccedil;&otilde;es</span><span class="arrow">&#9106;</span>
+</button>
+
+<div class="alert">
+  <p class="tag">Antes de tudo</p>
+  <p>A intelig&ecirc;ncia artificial <b>n&atilde;o examina voc&ecirc;</b>, n&atilde;o conhece o seu hist&oacute;rico e <b>n&atilde;o faz diagn&oacute;stico</b>. Ela ajuda a entender &mdash; quem decide &eacute; o seu m&eacute;dico.</p>
+  <p><b>Sangramento, dor forte, perda de l&iacute;quido, febre alta ou o beb&ecirc; mexendo menos? N&atilde;o pesquise. Procure atendimento agora.</b></p>
+</div>
+
+<h2>Sites confi&aacute;veis, em portugu&ecirc;s</h2>
+<p class="lede">Feitos por sociedades m&eacute;dicas, escritos para pacientes.</p>
+<ul class="sources">
+  <li><a href="https://www.isuog.org/clinical-resources/patient-information-series/portuguese.html" target="_blank" rel="noopener">
+    <span class="name">ISUOG</span>
+    <span class="what">Folhetos por tipo de achado do ultrassom, escritos e revisados por m&eacute;dicos.</span></a></li>
+  <li><a href="https://www.rcog.org.uk/for-the-public/translated-patient-information/portuguese/" target="_blank" rel="noopener">
+    <span class="name">RCOG</span>
+    <span class="what">Pr&eacute;-ecl&acirc;mpsia, diabetes gestacional, placenta pr&eacute;via e outros temas traduzidos.</span></a></li>
+  <li><a href="https://www.febrasgo.org.br/" target="_blank" rel="noopener">
+    <span class="name">FEBRASGO</span>
+    <span class="what">Federa&ccedil;&atilde;o Brasileira das Associa&ccedil;&otilde;es de Ginecologia e Obstetr&iacute;cia.</span></a></li>
+  <li><a href="https://www.gov.br/saude/" target="_blank" rel="noopener">
+    <span class="name">Minist&eacute;rio da Sa&uacute;de</span>
+    <span class="what">Caderneta da Gestante, vacina&ccedil;&atilde;o e orienta&ccedil;&otilde;es oficiais.</span></a></li>
+</ul>
+
+<details>
+  <summary>Ver as instru&ccedil;&otilde;es completas</summary>
+  <pre id="raw"></pre>
+</details>
+
+<footer>
+  <strong>Dr. Rafael Peters</strong>
+  Medicina Fetal &middot; Ginecologia e Obstetr&iacute;cia &middot; Igrejinha/RS<br>
+  Este material &eacute; educativo e n&atilde;o substitui a consulta m&eacute;dica.
+</footer>
+
+</div>
+<div id="toast">Copiado</div>
+
+<script>
+const PROMPT = "Você é um educador em saúde. Vou perguntar sobre exames, laudos, sintomas, remédios, gestação e ginecologia.\n\nSOBRE MIM: idade ___; gestante de ___ semanas; em investigação ou tratamento de ___.\n\nSEMPRE:\n- Responda em português simples, começando pela resposta direta.\n- Se eu colar um trecho de laudo, explique termo por termo.\n- Diga o que costuma ser feito a seguir; quem decide é o meu médico.\n- Separe o que é consenso do que ainda é incerto.\n- Use só fontes oficiais: FEBRASGO, Ministério da Saúde, ISUOG, FMF, FIGO, ACOG, RCOG, NHS e OMS. Indique folheto da ISUOG ou RCOG em português, se houver, e traduza o que estiver em inglês.\n- Termine com 3 perguntas para eu levar à consulta.\n\nNUNCA: usar redes sociais, blogs, fóruns ou relatos de pacientes; dar diagnóstico; sugerir mudar remédio ou tratamento; inventar (se não souber, diga); me assustar com o pior caso sem dizer se é provável.\n\nURGÊNCIA: se eu falar em sangramento, dor forte, febre alta, perda de líquido, dor de cabeça com visão embaçada ou bebê mexendo menos, mande procurar atendimento agora, já na primeira frase.\n\nLembre no fim que isso é educativo e não substitui a consulta.\n\nMINHA PERGUNTA:";
+
+const q = encodeURIComponent(PROMPT);
+document.getElementById('go-gpt').href    = 'https://chatgpt.com/?q=' + q;
+document.getElementById('go-gemini').href = 'https://gemini.google.com/app?q=' + q;
+document.getElementById('go-claude').href = 'https://claude.ai/new?q=' + q;
+document.getElementById('raw').textContent = PROMPT;
+
+const toast = document.getElementById('toast');
+function ping(msg){
+  toast.textContent = msg; toast.classList.add('on');
+  setTimeout(function(){ toast.classList.remove('on'); }, 2200);
+}
+document.getElementById('copy').addEventListener('click', async function(){
+  try{
+    await navigator.clipboard.writeText(PROMPT);
+    ping('Copiado \u2713');
+  }catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = PROMPT; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); ping('Copiado \u2713'); }
+    catch(err){ ping('Abra "Ver as instru\u00e7\u00f5es completas"'); }
+    document.body.removeChild(ta);
+  }
+});
+</script>
+</body>
+</html>
