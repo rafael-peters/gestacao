@@ -1,182 +1,527 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dr. Rafael Peters — Ginecologia Obstetrícia e Medicina Fetal</title>
-    <meta name="description" content="Dr. Rafael Peters — Ginecologia, Obstetrícia e Medicina Fetal. Ferramentas de apoio para gestantes.">
-    <meta name="author" content="Dr. Rafael Peters">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Rafael Peters — Medicina Fetal, Ginecologia e Obstetrícia · Igrejinha/RS</title>
+<meta name="description" content="Dr. Rafael Peters — Medicina Fetal, Ginecologia e Obstetrícia e Ultrassonografia em Igrejinha/RS. Ultrassonografia obstétrica e morfológica, ecocardiografia fetal, Doppler e acompanhamento de gestação de alto risco.">
+<meta name="author" content="Dr. Rafael Peters">
+<link rel="canonical" href="https://rafaelpeters.com.br/">
 
-    <!-- Open Graph -->
-    <meta property="og:title" content="Dr. Rafael Peters — Medicina Fetal">
-    <meta property="og:description" content="Ginecologia, Obstetrícia e Medicina Fetal. Ferramentas online para gestantes.">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Dr. Rafael Peters — Medicina Fetal">
+<meta property="og:description" content="Medicina Fetal, Ginecologia e Obstetrícia e Ultrassonografia em Igrejinha/RS.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://rafaelpeters.com.br/">
+<meta property="og:image" content="https://rafaelpeters.com.br/assets/img/site/dr-rafael-peters-consultorio.webp">
 
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤰</text></svg>">
-    <link rel="stylesheet" href="assets/css/ig-avancada.css">
+<link rel="icon" type="image/png" href="assets/img/site/logo-icone-azul.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <style>
-        .hub-header {
-            text-align: center;
-            padding: 56px 16px 40px;
-        }
-        .hub-header h1 {
-            font-size: 38px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 6px;
-            line-height: 1.12;
-        }
-        .hub-header p {
-            font-size: 16px;
-            color: var(--text-muted);
-            margin-bottom: 14px;
-        }
-        .hub-header .credenciais {
-            display: inline-block;
-            padding: 4px 14px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-soft);
-            border-radius: var(--r-full);
-            font-family: var(--font-mono);
-            font-size: 11px;
-            color: var(--text-dim);
-        }
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Physician",
+  "name": "Dr. Rafael Peters",
+  "medicalSpecialty": ["Obstetric", "Gynecologic", "Radiography"],
+  "url": "https://rafaelpeters.com.br/",
+  "telephone": "+55-51-3545-1203",
+  "email": "drrafaelpeters@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua Edmundo Lauffer, 299 — sala 601",
+    "addressLocality": "Igrejinha",
+    "addressRegion": "RS",
+    "postalCode": "95650-000",
+    "addressCountry": "BR"
+  },
+  "openingHours": "Mo-Fr 09:00-18:00",
+  "sameAs": ["https://www.instagram.com/drrafaelpeters/"]
+}
+</script>
 
-        .hub-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 20px;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 16px;
-        }
-        .hub-card {
-            display: block;
-            position: relative;
-            padding: 32px 28px 26px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-soft);
-            border-radius: var(--r-lg);
-            text-decoration: none;
-            color: inherit;
-            transition: transform var(--t), border-color var(--t), box-shadow var(--t);
-            overflow: hidden;
-        }
-        .hub-card::before {
-            content: '';
-            position: absolute;
-            inset: 0 0 auto 0;
-            height: 3px;
-            background: var(--accent);
-        }
-        .hub-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent);
-            box-shadow: var(--shadow), 0 0 32px var(--glow);
-        }
-        .hub-card-emoji {
-            font-size: 44px;
-            margin-bottom: 16px;
-            line-height: 1;
-        }
-        .hub-card h2 {
-            font-size: 20px;
-            font-weight: 700;
-            letter-spacing: -0.01em;
-            margin-bottom: 8px;
-            color: var(--text);
-        }
-        .hub-card p {
-            color: var(--text-muted);
-            font-size: 14px;
-            line-height: 1.5;
-            margin-bottom: 0;
-        }
+<style>
+  :root{
+    --azul:#305171;
+    --azul-escuro:#233d56;
+    --azul-claro:#e9eff5;
+    --cinza:#DADADA;
+    --filete:#C9CFD6;
+    --texto:#222222;
+    --texto-2:#5d6b79;
+    --fundo:#ffffff;
+    --suave:#f5f7f9;
+    --r:16px;
+    --sombra:0 10px 30px rgba(35,61,86,.10);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--fundo); color:var(--texto);
+    font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+    font-weight:300; line-height:1.65; font-size:16px;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block}
+  a{color:var(--azul)}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+  .wrap > *{min-width:0}
+  body{overflow-x:hidden}
+  h1,h2,h3{font-weight:500; line-height:1.2; margin:0}
+  strong{font-weight:500}
 
-        .hub-card-paciente { --accent: var(--accent-purple); --glow: rgba(155, 89, 182, 0.2); }
-        .hub-card-basica   { --accent: var(--accent-pink);   --glow: rgba(236, 72, 153, 0.2); }
-        .hub-card-ai       { --accent: #305171;               --glow: rgba(48, 81, 113, 0.25); }
+  /* ---------- topo ---------- */
+  .topo{
+    position:sticky; top:0; z-index:20;
+    background:rgba(255,255,255,.94); backdrop-filter:saturate(1.4) blur(8px);
+    border-bottom:1px solid var(--cinza);
+  }
+  .topo .wrap{display:flex; align-items:center; justify-content:space-between; height:68px; gap:16px}
+  .marca{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--azul)}
+  .marca img{height:40px; width:auto}
+  .marca span{font-family:'Montserrat',sans-serif; font-weight:300; font-size:19px; letter-spacing:.06em}
+  .marca span b{font-weight:600}
+  .menu{display:flex; gap:26px; align-items:center}
+  .menu a{color:var(--texto-2); text-decoration:none; font-size:14px; font-weight:400}
+  .menu a:hover{color:var(--azul)}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 22px; border-radius:999px; font-weight:500; font-size:15px;
+    text-decoration:none; transition:transform .15s, box-shadow .15s, background .15s;
+    border:1.5px solid var(--azul);
+  }
+  .btn svg{width:18px; height:18px; flex:none}
+  .btn-azul{background:var(--azul); color:#fff}
+  .btn-azul:hover{background:var(--azul-escuro); transform:translateY(-1px); box-shadow:var(--sombra)}
+  .btn-linha{background:transparent; color:var(--azul)}
+  .btn-linha:hover{background:var(--azul-claro)}
+  .menu .btn{padding:8px 16px; font-size:14px; color:#fff}
 
-        .hub-footer {
-            text-align: center;
-            padding: 56px 16px 32px;
-            margin-top: 48px;
-            border-top: 1px solid var(--border-soft);
-        }
-        .hub-footer .social a {
-            font-size: 14px;
-            color: var(--accent-pink);
-            text-decoration: none;
-            padding: 6px 14px;
-            border: 1px solid var(--accent-pink);
-            border-radius: var(--r-full);
-            transition: all var(--t);
-        }
-        .hub-footer .social a:hover {
-            background: var(--accent-pink);
-            color: white;
-        }
-        .hub-footer .disclaimer {
-            font-size: 11px;
-            color: var(--text-dim);
-            max-width: 540px;
-            margin: 16px auto 0;
-            line-height: 1.5;
-        }
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(180deg,var(--suave) 0%,#fff 100%); padding:64px 0 72px}
+  .hero .wrap{display:grid; grid-template-columns:1.15fr .85fr; gap:56px; align-items:center}
+  .eyebrow{
+    display:inline-block; font-size:13px; font-weight:500; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--azul); background:var(--azul-claro); padding:6px 14px; border-radius:999px; margin-bottom:20px;
+  }
+  .hero h1{font-size:46px; color:var(--azul-escuro); letter-spacing:-.01em; margin-bottom:16px}
+  .hero h1 em{font-style:normal; color:var(--azul); font-weight:300}
+  .hero .lead{font-size:18px; color:var(--texto-2); max-width:540px; margin:0 0 28px}
+  .acoes{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:28px}
+  .credenciais{font-size:13px; color:var(--texto-2); line-height:1.8}
+  .credenciais b{color:var(--azul); font-weight:500}
+  .foto-hero{position:relative}
+  .foto-hero img{border-radius:24px; box-shadow:var(--sombra); width:100%; height:auto; aspect-ratio:700/888; object-fit:cover}
+  .selo{
+    position:absolute; left:-24px; bottom:28px; background:#fff; border-radius:14px;
+    box-shadow:var(--sombra); padding:14px 18px; display:flex; gap:12px; align-items:center; max-width:260px;
+  }
+  .selo img{width:42px !important; height:auto !important; box-shadow:none; border-radius:0; aspect-ratio:auto}
+  .selo p{margin:0; font-size:13px; line-height:1.4; color:var(--texto-2)}
+  .selo p b{display:block; color:var(--azul); font-size:14px}
 
-        @media (max-width: 640px) {
-            .hub-header { padding: 36px 16px 24px; }
-            .hub-header h1 { font-size: 28px; }
-            .hub-header p { font-size: 14px; }
-        }
-    </style>
+  /* ---------- faixa de info ---------- */
+  .faixa{background:var(--azul); color:#fff}
+  .faixa .wrap{display:grid; grid-template-columns:repeat(4,1fr); gap:0}
+  .faixa .item{padding:22px 20px; border-left:1px solid rgba(255,255,255,.15); display:flex; gap:12px; align-items:flex-start}
+  .faixa .item:first-child{border-left:none}
+  .faixa svg{width:22px; height:22px; flex:none; margin-top:2px; opacity:.85}
+  .faixa small{display:block; font-size:12px; opacity:.7; letter-spacing:.04em; text-transform:uppercase}
+  .faixa a, .faixa span{color:#fff; text-decoration:none; font-size:15px; font-weight:400}
+
+  /* ---------- seções ---------- */
+  section{padding:84px 0}
+  .titulo{max-width:680px; margin-bottom:44px}
+  .titulo .eyebrow{margin-bottom:14px}
+  .titulo h2{font-size:34px; color:var(--azul-escuro); margin-bottom:12px}
+  .titulo p{color:var(--texto-2); margin:0; font-size:17px}
+
+  /* exames */
+  .exames{background:#fff}
+  .grade{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+  .card{
+    background:#fff; border:1px solid var(--cinza); border-radius:var(--r);
+    padding:26px 24px; transition:transform .15s, box-shadow .15s, border-color .15s;
+  }
+  .card:hover{transform:translateY(-3px); box-shadow:var(--sombra); border-color:var(--filete)}
+  .card .ico{
+    width:46px; height:46px; border-radius:12px; background:var(--azul-claro); color:var(--azul);
+    display:grid; place-items:center; margin-bottom:16px;
+  }
+  .card .ico svg{width:24px; height:24px}
+  .card h3{font-size:17px; color:var(--azul-escuro); margin-bottom:8px}
+  .card p{margin:0; font-size:14.5px; color:var(--texto-2)}
+  .nota{margin-top:28px; font-size:14px; color:var(--texto-2); background:var(--suave); border-left:3px solid var(--azul); padding:14px 18px; border-radius:0 10px 10px 0}
+
+  /* sobre */
+  .sobre{background:var(--suave)}
+  .sobre .wrap{display:grid; grid-template-columns:.95fr 1.05fr; gap:56px; align-items:center}
+  .sobre img{border-radius:20px; box-shadow:var(--sombra); width:100%; height:auto; aspect-ratio:1100/893; object-fit:cover}
+  .sobre .bio{color:var(--texto-2); font-size:16.5px; margin:0 0 22px}
+  .linha-tempo{list-style:none; padding:0; margin:0; border-left:2px solid var(--filete)}
+  .linha-tempo li{position:relative; padding:0 0 14px 22px; font-size:15px}
+  .linha-tempo li::before{
+    content:''; position:absolute; left:-7px; top:7px; width:12px; height:12px; border-radius:50%;
+    background:#fff; border:2.5px solid var(--azul);
+  }
+  .linha-tempo b{color:var(--azul); font-weight:500; margin-right:6px}
+
+  /* ferramentas */
+  .ferramentas .grade a{text-decoration:none; color:inherit; display:block; position:relative; overflow:hidden}
+  .ferramentas .card::before{content:''; position:absolute; inset:0 0 auto 0; height:3px; background:var(--azul)}
+  .ferramentas .card .mais{display:inline-block; margin-top:14px; font-size:14px; font-weight:500; color:var(--azul)}
+
+  /* contato */
+  .contato{background:var(--suave)}
+  .contato .wrap{display:grid; grid-template-columns:1fr 1.1fr; gap:40px; align-items:stretch}
+  .contato-lista{list-style:none; padding:0; margin:0 0 28px}
+  .contato-lista li{display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--cinza)}
+  .contato-lista li:last-child{border-bottom:none}
+  .contato-lista svg{width:22px; height:22px; color:var(--azul); flex:none; margin-top:3px}
+  .contato-lista small{display:block; font-size:12px; color:var(--texto-2); text-transform:uppercase; letter-spacing:.05em}
+  .contato-lista a, .contato-lista span{color:var(--texto); text-decoration:none; font-weight:400}
+  .contato-lista a:hover{color:var(--azul)}
+  .mapa{border-radius:20px; overflow:hidden; box-shadow:var(--sombra); min-height:380px; background:#e6e9ec}
+  .mapa iframe{width:100%; height:100%; min-height:380px; border:0; display:block}
+
+  /* rodapé */
+  footer{background:var(--azul-escuro); color:rgba(255,255,255,.82); padding:48px 0 32px; font-size:14px}
+  footer .wrap{display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:32px}
+  footer img{height:64px; width:auto; margin-bottom:14px}
+  footer h4{color:#fff; font-weight:500; font-size:14px; margin:0 0 10px; letter-spacing:.04em; text-transform:uppercase}
+  footer a{color:#fff; text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  footer p{margin:0 0 6px}
+  .rodape-fim{
+    grid-column:1/-1; border-top:1px solid rgba(255,255,255,.15); padding-top:20px; margin-top:8px;
+    font-size:12.5px; color:rgba(255,255,255,.6); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+
+  /* botão flutuante whatsapp */
+  .wa-flutuante{
+    position:fixed; right:20px; bottom:20px; z-index:30; width:56px; height:56px; border-radius:50%;
+    background:#25D366; color:#fff; display:grid; place-items:center; box-shadow:0 8px 24px rgba(0,0,0,.2);
+  }
+  .wa-flutuante svg{width:30px; height:30px}
+
+  /* ---------- responsivo ---------- */
+  @media (max-width: 960px){
+    .menu a:not(.btn){display:none}
+    .hero .wrap, .sobre .wrap, .contato .wrap{grid-template-columns:1fr}
+    .foto-hero{max-width:440px; margin:0 auto}
+    .selo{left:12px}
+    .grade{grid-template-columns:repeat(2,1fr)}
+    .faixa .wrap{grid-template-columns:repeat(2,1fr)}
+    .faixa .item:nth-child(3){border-left:none}
+    .faixa .item:nth-child(n+3){border-top:1px solid rgba(255,255,255,.15)}
+    footer .wrap{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width: 620px){
+    .hero{padding:40px 0 52px}
+    .hero h1{font-size:34px}
+    .hero .lead{font-size:16px}
+    section{padding:60px 0}
+    .titulo h2{font-size:27px}
+    .grade{grid-template-columns:1fr}
+    .faixa .wrap{grid-template-columns:1fr}
+    .faixa .item{border-left:none; border-top:1px solid rgba(255,255,255,.15); padding:16px 20px}
+    .faixa .item:first-child{border-top:none}
+    .marca span{font-size:16px}
+    .marca img{height:34px}
+    footer .wrap{grid-template-columns:1fr}
+  }
+</style>
 </head>
 <body>
-    <div class="app-container" style="max-width: 1200px;">
 
-        <header class="hub-header">
-            <h1 class="texto-gradiente">🤰 Dr. Rafael Peters</h1>
-            <p>Ginecologia, Obstetrícia e Medicina Fetal</p>
-            <span class="credenciais">CREMERS 19676 · RQE 1041 / 38073</span>
-        </header>
+<!-- ícones reutilizáveis -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.56.93.95-3.47-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.36 9.36 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.72C5.8.72.7 5.8.7 12.06c0 2 .52 3.95 1.52 5.67L.6 23.6l6.01-1.58a11.3 11.3 0 0 0 5.43 1.38h.01c6.26 0 11.35-5.09 11.35-11.34 0-3.03-1.18-5.88-3.32-8.02"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></g></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></g></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".9" fill="currentColor"/></g></symbol>
+  <symbol id="i-onda" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 12h3l2-6 4 12 3-9 2 3h4"/></g></symbol>
+  <symbol id="i-bebe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 0 0 5 0"/></g></symbol>
+  <symbol id="i-coracao" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></symbol>
+  <symbol id="i-lupa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></g></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></g></symbol>
+  <symbol id="i-cubo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></g></symbol>
+  <symbol id="i-gota" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M12 2.7s7 7.3 7 12.3a7 7 0 0 1-14 0c0-5 7-12.3 7-12.3z"/></symbol>
+  <symbol id="i-utero" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 21v-5M8 16h8M6 4c0 6 2 9 6 9s6-3 6-9"/><path d="M6 4c-1.5 0-3 1-3 3M18 4c1.5 0 3 1 3 3"/></g></symbol>
+  <symbol id="i-estetoscopio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 3v6a5 5 0 0 0 10 0V3"/><path d="M10 14v2a5 5 0 0 0 10 0v-2"/><circle cx="20" cy="12" r="2"/></g></symbol>
+</svg>
 
-        <section class="hub-grid">
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Dr. Rafael Peters — início">
+      <img src="assets/img/site/logo-icone-azul.png" alt="" width="47" height="40">
+      <span>RAFAEL<b>PETERS</b></span>
+    </a>
+    <nav class="menu">
+      <a href="#exames">Exames</a>
+      <a href="#sobre">O médico</a>
+      <a href="#ferramentas">Calculadoras</a>
+      <a href="#contato">Contato</a>
+      <a class="btn btn-azul" href="https://wa.me/5551981754919" target="_blank" rel="noopener">Agendar</a>
+    </nav>
+  </div>
+</header>
 
-            <a href="IG-paciente/" class="hub-card hub-card-paciente">
-                <div class="hub-card-emoji">👩</div>
-                <h2>Duração da gestação</h2>
-                <p>Descubra em qual semana você está. Converta semanas em meses e trimestres, com exames sugeridos para cada fase.</p>
-            </a>
+<main id="inicio">
 
-            <a href="IG-basica/" class="hub-card hub-card-basica">
-                <div class="hub-card-emoji">📅</div>
-                <h2>Calculadora básica</h2>
-                <p>Calculadora com timeline de consultas e calendário visual. Impressão / PDF disponível.</p>
-            </a>
-
-            <a href="AI-paciente/" class="hub-card hub-card-ai">
-                <div class="hub-card-emoji">🤖</div>
-                <h2>Instruções para a AI</h2>
-                <p>Como usar a inteligência artificial para entender seus exames e tirar dúvidas, com fontes confiáveis. Prompt pronto para copiar.</p>
-            </a>
-
-            <!-- Espaço para futuros banners públicos. Duplique um <a class="hub-card ..."> acima
-                 e ajuste href, emoji, título e descrição. -->
-
-        </section>
-
-        <footer class="hub-footer">
-            <p class="social">
-                <a href="https://instagram.com/drrafaelpeters" target="_blank" rel="noopener">📸 @drrafaelpeters</a>
-            </p>
-            <p class="disclaimer">
-                Ferramentas de apoio. As estimativas devem ser interpretadas pelo médico
-                assistente à luz do quadro clínico individual.
-            </p>
-        </footer>
-
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Igrejinha · Vale do Paranhana</span>
+        <h1>Dr. Rafael Peters<br><em>Medicina Fetal, Ginecologia e Obstetrícia</em></h1>
+        <p class="lead">
+          Ultrassonografia obstétrica e morfológica de alta resolução, ecocardiografia fetal
+          e acompanhamento de gestações de alto risco — com precisão técnica e um cuidado
+          próximo em cada fase da gestação.
+        </p>
+        <div class="acoes">
+          <a class="btn btn-azul" href="https://wa.me/5551981754919" target="_blank" rel="noopener">
+            <svg><use href="#i-wa"/></svg> Agendar pelo WhatsApp
+          </a>
+          <a class="btn btn-linha" href="tel:+555135451203">
+            <svg><use href="#i-tel"/></svg> (51) 3545-1203
+          </a>
+        </div>
+        <p class="credenciais">
+          <b>CREMERS 19676</b> · RQE Ginecologia e Obstetrícia 10416 ·
+          RQE Ultrassonografia Geral 20255 · RQE Medicina Fetal 38073
+        </p>
+      </div>
+      <div class="foto-hero">
+        <img src="assets/img/site/dr-rafael-peters-retrato.webp" alt="Dr. Rafael Peters" width="700" height="888">
+        <div class="selo">
+          <img src="assets/img/site/logo-icone-azul.png" alt="" width="42" height="36">
+          <p><b>Pós-graduação UNIFESP</b>Medicina Fetal e Gestação de Alto Risco</p>
+        </div>
+      </div>
     </div>
+  </section>
+
+  <!-- FAIXA -->
+  <div class="faixa">
+    <div class="wrap">
+      <div class="item">
+        <svg><use href="#i-wa"/></svg>
+        <div><small>WhatsApp / agendamento</small><a href="https://wa.me/5551981754919" target="_blank" rel="noopener">(51) 98175-4919</a></div>
+      </div>
+      <div class="item">
+        <svg><use href="#i-tel"/></svg>
+        <div><small>Telefone</small><a href="tel:+555135451203">(51) 3545-1203</a></div>
+      </div>
+      <div class="item">
+        <svg><use href="#i-relogio"/></svg>
+        <div><small>Atendimento</small><span>Seg. a sex., 9h às 18h</span></div>
+      </div>
+      <div class="item">
+        <svg><use href="#i-pin"/></svg>
+        <div><small>Endereço</small><a href="#contato">Rua Edmundo Lauffer, 299 — sala 601</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXAMES -->
+  <section class="exames" id="exames">
+    <div class="wrap">
+      <div class="titulo">
+        <span class="eyebrow">Exames e atendimentos</span>
+        <h2>Principais exames</h2>
+        <p>Do início da gestação ao terceiro trimestre, além da ultrassonografia ginecológica e da consulta.</p>
+      </div>
+      <div class="grade">
+        <article class="card">
+          <div class="ico"><svg><use href="#i-bebe"/></svg></div>
+          <h3>Ultrassonografia obstétrica inicial</h3>
+          <p>Avaliação do início da gestação: útero, implantação embrionária, biometria e batimentos cardíacos do bebê.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg><use href="#i-lupa"/></svg></div>
+          <h3>Morfológica de primeiro trimestre</h3>
+          <p>Avaliação detalhada da anatomia fetal, com rastreamento de alterações cromossômicas (translucência nucal) e de pré-eclâmpsia.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg><use href="#i-onda"/></svg></div>
+          <h3>Obstétrica e morfológica de alta resolução</h3>
+          <p>Estudo da anatomia do bebê ao longo da gestação, com equipamento de última geração.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg><use href="#i-coracao"/></svg></div>
+          <h3>Ecocardiografia fetal</h3>
+          <p>Exame especializado do coração do bebê, para avaliar a estrutura e o funcionamento cardíaco ainda na gestação.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg><use href="#i-gota"/></svg></div>
+          <h3>Doppler e crescimento fetal</h3>
+          <p>Dopplerfluxometria e avaliação do crescimento, que mostram como o bebê está recebendo sangue e nutrientes pela placenta.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg><use href="#i-escudo"/></svg></div>
+          <h3>Gestação de alto risco</h3>
+          <p>Acompanhamento de gestações que precisam de vigilância especial, incluindo procedimentos invasivos guiados por ultrassom (amniocentese).</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg><use href="#i-cubo"/></svg></div>
+          <h3>Ultrassonografia ginecológica 3D/4D</h3>
+          <p>Avaliação do útero e dos ovários, com reconstrução tridimensional quando indicada.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg><use href="#i-estetoscopio"/></svg></div>
+          <h3>Consulta ginecológica e pré-natal</h3>
+          <p>Acompanhamento ginecológico e obstétrico, e investigação clínica pré-FIV com encaminhamento para reprodução assistida quando indicado.</p>
+        </article>
+        <article class="card">
+          <div class="ico"><svg><use href="#i-utero"/></svg></div>
+          <h3>Rastreamento de alterações cromossômicas</h3>
+          <p>Translucência nucal e orientação sobre o NIPT (teste pré-natal não invasivo no sangue materno).</p>
+        </article>
+      </div>
+      <p class="nota">
+        Atendimento <strong>particular</strong>. Para preparo, duração e agendamento de cada exame,
+        fale com a recepção pelo WhatsApp <a href="https://wa.me/5551981754919" target="_blank" rel="noopener">(51) 98175-4919</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="sobre" id="sobre">
+    <div class="wrap">
+      <img src="assets/img/site/dr-rafael-peters-ultrassom.webp" alt="Dr. Rafael Peters no consultório, ao lado do aparelho de ultrassom" width="1100" height="893" loading="lazy">
+      <div>
+        <div class="titulo" style="margin-bottom:22px">
+          <span class="eyebrow">O médico</span>
+          <h2>Dr. Rafael Peters</h2>
+        </div>
+        <p class="bio">
+          Médico em Igrejinha/RS, com títulos de especialista em Ginecologia e Obstetrícia,
+          Ultrassonografia Geral e Obstétrica e Medicina Fetal. Sócio da Cadi — Centro Avançado de
+          Diagnóstico por Imagem, apresenta com regularidade em congressos brasileiros de
+          ultrassonografia e desenvolve ferramentas próprias de tecnologia aplicadas à medicina fetal.
+        </p>
+        <ul class="linha-tempo">
+          <li><b>1992</b>Graduação em Medicina — Universidade Federal do Rio Grande do Sul (UFRGS)</li>
+          <li><b>Residência</b>Ginecologia e Obstetrícia — Hospital Presidente Vargas, Porto Alegre</li>
+          <li><b>1995</b>Título de especialista em Ginecologia e Obstetrícia (TEGO)</li>
+          <li><b>2001</b>Diagnóstico por Imagem — atuação em Ultrassonografia Geral (CBR)</li>
+          <li><b>2022</b>Pós-graduação em Medicina Fetal — FMF-LA / UNIFESP</li>
+          <li><b>2022</b>Área de atuação em Medicina Fetal — FEBRASGO</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FERRAMENTAS -->
+  <section class="ferramentas" id="ferramentas">
+    <div class="wrap">
+      <div class="titulo">
+        <span class="eyebrow">Para gestantes</span>
+        <h2>Calculadoras e orientações</h2>
+        <p>Ferramentas gratuitas para acompanhar a sua gestação.</p>
+      </div>
+      <div class="grade">
+        <a class="card" href="IG-paciente/">
+          <div class="ico"><svg><use href="#i-bebe"/></svg></div>
+          <h3>Duração da gestação</h3>
+          <p>Descubra em qual semana você está. Converta semanas em meses e trimestres, com exames sugeridos para cada fase.</p>
+          <span class="mais">Abrir calculadora →</span>
+        </a>
+        <a class="card" href="IG-basica/">
+          <div class="ico"><svg><use href="#i-relogio"/></svg></div>
+          <h3>Calculadora básica</h3>
+          <p>Calculadora com timeline de consultas e calendário visual. Impressão / PDF disponível.</p>
+          <span class="mais">Abrir calculadora →</span>
+        </a>
+        <a class="card" href="AI-paciente/">
+          <div class="ico"><svg><use href="#i-lupa"/></svg></div>
+          <h3>Instruções para a AI</h3>
+          <p>Como usar a inteligência artificial para entender seus exames e tirar dúvidas, com fontes confiáveis. Prompt pronto para copiar.</p>
+          <span class="mais">Ver instruções →</span>
+        </a>
+      </div>
+      <p class="nota">
+        Ferramentas de apoio. As estimativas devem ser interpretadas pelo médico assistente
+        à luz do quadro clínico individual.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contato" id="contato">
+    <div class="wrap">
+      <div>
+        <div class="titulo" style="margin-bottom:20px">
+          <span class="eyebrow">Contato</span>
+          <h2>Onde estamos</h2>
+        </div>
+        <ul class="contato-lista">
+          <li><svg><use href="#i-pin"/></svg>
+            <div><small>Endereço</small>
+              <a href="https://www.google.com/maps/search/?api=1&query=Rua+Edmundo+Lauffer+299+Igrejinha+RS" target="_blank" rel="noopener">
+                Rua Edmundo Lauffer, 299 — sala 601<br>Centro Médico Bom Pastor · Igrejinha/RS · CEP 95650-000
+              </a></div></li>
+          <li><svg><use href="#i-wa"/></svg>
+            <div><small>WhatsApp / agendamento</small><a href="https://wa.me/5551981754919" target="_blank" rel="noopener">(51) 98175-4919</a></div></li>
+          <li><svg><use href="#i-tel"/></svg>
+            <div><small>Telefone</small><a href="tel:+555135451203">(51) 3545-1203</a></div></li>
+          <li><svg><use href="#i-mail"/></svg>
+            <div><small>E-mail</small><a href="mailto:drrafaelpeters@gmail.com">drrafaelpeters@gmail.com</a></div></li>
+          <li><svg><use href="#i-relogio"/></svg>
+            <div><small>Horário</small><span>Segunda a sexta, das 9h às 18h · atendimento particular</span></div></li>
+          <li><svg><use href="#i-insta"/></svg>
+            <div><small>Instagram</small><a href="https://www.instagram.com/drrafaelpeters/" target="_blank" rel="noopener">@drrafaelpeters</a></div></li>
+        </ul>
+        <div class="acoes">
+          <a class="btn btn-azul" href="https://wa.me/5551981754919" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg> Agendar</a>
+          <a class="btn btn-linha" href="https://search.google.com/local/writereview?placeid=ChIJF5UmbakjGZUR78N1qSg92Jo" target="_blank" rel="noopener">Avalie no Google</a>
+        </div>
+      </div>
+      <div class="mapa">
+        <iframe title="Mapa — Rua Edmundo Lauffer, 299, Igrejinha/RS" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://maps.google.com/maps?q=Rua%20Edmundo%20Lauffer%2C%20299%2C%20Igrejinha%20-%20RS&z=16&output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <img src="assets/img/site/logo-principal-branco.png" alt="Rafael Peters" width="158" height="64">
+      <p>Medicina Fetal · Ginecologia e Obstetrícia · Ultrassonografia</p>
+    </div>
+    <div>
+      <h4>Responsável técnico</h4>
+      <p>Dr. Rafael Peters — CREMERS 19676</p>
+      <p>RQE Ginecologia e Obstetrícia 10416</p>
+      <p>RQE Diagnóstico por Imagem/Ultrassonografia Geral 20255</p>
+      <p>RQE Medicina Fetal 38073</p>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <p>Rua Edmundo Lauffer, 299 — sala 601 · Bom Pastor · Igrejinha/RS</p>
+      <p><a href="tel:+555135451203">(51) 3545-1203</a> · <a href="https://wa.me/5551981754919" target="_blank" rel="noopener">(51) 98175-4919</a></p>
+      <p><a href="mailto:drrafaelpeters@gmail.com">drrafaelpeters@gmail.com</a></p>
+      <p><a href="https://www.instagram.com/drrafaelpeters/" target="_blank" rel="noopener">@drrafaelpeters</a></p>
+    </div>
+    <div class="rodape-fim">
+      <span>© 2026 Dr. Rafael Peters · CREMERS 19676 · Igrejinha/RS</span>
+      <a href="privacidade">Política de privacidade</a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-flutuante" href="https://wa.me/5551981754919" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
+  <svg><use href="#i-wa"/></svg>
+</a>
+
 </body>
 </html>
